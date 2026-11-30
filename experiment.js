@@ -372,18 +372,23 @@ childStartButton.addEventListener("click", async () => {
     randomize_order: true,
   });
 
-  const block1 = shuffledBlock(1, [
+  // Block 1: sarca triad then glorp triad, each triad's 4 questions shuffled.
+  const block1Sarca = shuffledBlock(1, [
     yesNoQuestion("kind_sarca_B.mp4", "kind_sarca_bee", trial4Version),
     yesNoQuestion("eco_sarca_B.mp4", "eco_sarca_bee", trial4Version),
     yesNoQuestion("kind_sarca_grass.mp4", "kind_sarca_grass", trial4Version),
     yesNoQuestion("eco_sarca_grass.mp4", "eco_sarca_grass", trial4Version),
   ]);
+  const block1Glorp = shuffledBlock(1, [
+    yesNoQuestion("kind_glorp_kangaroo.mp4", "kind_glorp_kangaroo", trial4Version),
+    yesNoQuestion("eco_glorp_kangaroo.mp4", "eco_glorp_kangaroo", trial4Version),
+    yesNoQuestion("kind_glorp_tree.mp4", "kind_glorp_tree", trial4Version),
+    yesNoQuestion("eco_glorp_tree.mp4", "eco_glorp_tree", trial4Version),
+  ]);
 
   const block2 = shuffledBlock(2, [
     twoChoiceQuestion(`ind_sarca_${sarcaCondition}_v${sarcaVersion}.m4v`, "sarca", sarcaLeft, sarcaRight),
     twoChoiceQuestion(`glorp_v${glorpVersion}.mp4`, "glorp", glorpLeft, glorpRight),
-    yesNoQuestion(`eco_glorp_v${trial4Version}.mp4`, "eco_glorp", trial4Version),
-    yesNoQuestion(`kind_glorp_v${trial4Version}.mp4`, "kind_glorp", trial4Version),
     closenessQuestion,
     scaleQuestion(`trees_thoughts_v${trial3Version}.mp4`, "trees_thoughts"),
     scaleQuestion(`trees_feelings_v${trial3Version}.mp4`, "trees_feelings"),
@@ -408,9 +413,10 @@ childStartButton.addEventListener("click", async () => {
     retryIfNeeded,
     videoTrial("play_for_real.mp4", "play_for_real"),
     ageQuestion,
-    // Block 1: sarca triad knowledge questions (yes/no)
+    // Block 1: triad knowledge questions (yes/no)
     videoTrial("mem_intro.mp4", "mem_intro"),
-    block1,
+    block1Sarca,
+    block1Glorp,
     // Practice teaches the 3-choice scale before block 2
     videoTrial(`practice_warmup_v${trial3Version}.mp4`, "practice_warmup_intro"),
     scaleQuestion(`practice_birds_fly_v${trial3Version}.m4v`, "practice_birds_fly"),

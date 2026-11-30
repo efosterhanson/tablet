@@ -1,10 +1,11 @@
 // Files needed by every possible study condition, including optional retry trials.
-self.STUDY_CACHE_NAME = "jspsych-offline-v5";
+self.STUDY_CACHE_NAME = "jspsych-offline-v6";
 self.STUDY_VIDEO_FILES = [
   "Ready.png", "YES.png", "NO.png", "age.m4v", "hello2.mp4",
   "play_for_real.mp4", "mem_intro.mp4", "thanksforplaying_audio.mp4",
   "warmup_trial_correct_audio.mp3",
   "kind_sarca_B.mp4", "eco_sarca_B.mp4", "kind_sarca_grass.mp4", "eco_sarca_grass.mp4",
+  "kind_glorp_kangaroo.mp4", "eco_glorp_kangaroo.mp4", "kind_glorp_tree.mp4", "eco_glorp_tree.mp4",
   ...[1, 2].flatMap((v) => [
     `warmup_v${v}.mp4`, `warmup_redo_v${v}.mp4`,
     `ind_sarca_B_v${v}.m4v`,
@@ -21,7 +22,6 @@ self.STUDY_VIDEO_FILES = [
     ...["tree_protect", "tree_important", "bug_protect", "bug_important"]
       .map((name) => `mor_${name}_v${v}.m4v`),
     `exp_time_v${v}.m4v`, `exp_books_shows_v${v}.m4v`, `area_v${v}.mp4`,
-    `eco_glorp_v${v}.mp4`, `kind_glorp_v${v}.mp4`,
   ]),
 ].map((name) => `Tablet_Study1_Videos/${name}`);
 
