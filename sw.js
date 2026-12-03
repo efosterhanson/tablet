@@ -1,4 +1,5 @@
-// Keep the study available when an update check cannot reach the network.
+// Service worker v9. Keep this file changing with each offline cache release so
+// installed copies reliably discover the new worker.
 importScripts("./offline-assets.js");
 
 const CACHE_NAME = self.STUDY_CACHE_NAME;
