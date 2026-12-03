@@ -33,6 +33,67 @@ updateStartButton();
 const VIDEO_FOLDER = "./Tablet_Study1_Videos/";
 const HOTSPOT_FEEDBACK_CSS = "background-color: rgba(255, 215, 0, 0.35); border: 4px solid #ffd700; border-radius: 12px;";
 
+class NciHotspots {
+  static info = {
+    name: "nci-hotspots",
+    version: "1.0.0",
+    parameters: {},
+    data: {},
+  };
+
+  constructor(jsPsych) {
+    this.jsPsych = jsPsych;
+  }
+
+  trial(displayElement, trial) {
+    const itemId = trial.data.trial_id;
+    const positions = [13.8, 25.8, 37.9, 50, 62, 74.1, 86.1];
+
+    displayElement.innerHTML = `
+      <div style="position:relative;width:min(92vw,150dvh);margin:auto;">
+        <img src="${VIDEO_FOLDER}${itemId}.png"
+             alt="Nature Connection Index item"
+             style="display:block;width:100%;height:auto;">
+      </div>`;
+
+    const stage = displayElement.firstElementChild;
+    const image = stage.querySelector("img");
+    const startedAt = performance.now();
+
+    positions.forEach((left, index) => {
+      const rating = index + 1;
+      const button = document.createElement("button");
+      button.type = "button";
+      button.disabled = true;
+      button.setAttribute("aria-label", String(rating));
+      button.style.cssText = `
+        position:absolute;left:${left}%;top:50%;
+        transform:translate(-50%,-50%);
+        width:10%;height:16%;min-height:0;
+        padding:0;border:0;background:transparent;cursor:pointer;
+      `;
+      button.addEventListener("click", () => {
+        this.jsPsych.finishTrial({
+          nci_rating: rating,
+          rt: Math.round(performance.now() - startedAt),
+        });
+      }, { once: true });
+      stage.append(button);
+    });
+
+    const enableHotspots = () => {
+      stage.querySelectorAll("button").forEach((button) => {
+        button.disabled = false;
+      });
+    };
+    if (image.complete && image.naturalWidth > 0) {
+      enableHotspots();
+    } else {
+      image.addEventListener("load", enableHotspots, { once: true });
+    }
+  }
+}
+
 class ResearcherReview {
   static info = { name: "researcher-review", version: "1.0.0", parameters: {}, data: {} };
 
@@ -379,12 +440,12 @@ childStartButton.addEventListener("click", async () => {
     yesNoQuestion("kind_sarca_grass.mp4", "kind_sarca_grass", trial4Version),
     yesNoQuestion("eco_sarca_grass.mp4", "eco_sarca_grass", trial4Version),
   ]);
-  const block1Glorp = shuffledBlock(1, [
-    yesNoQuestion("kind_glorp_kangaroo.mp4", "kind_glorp_kangaroo", trial4Version),
-    yesNoQuestion("eco_glorp_kangaroo.mp4", "eco_glorp_kangaroo", trial4Version),
-    yesNoQuestion("kind_glorp_tree.mp4", "kind_glorp_tree", trial4Version),
-    yesNoQuestion("eco_glorp_tree.mp4", "eco_glorp_tree", trial4Version),
-  ]);
+  const glorpPairs = ["kangaroo", "tree", "frog", "dandelion", "whale", "bluejay"];
+
+  const block1Glorp = shuffledBlock(1, glorpPairs.flatMap((pair) => [
+    yesNoQuestion(`kind_glorp_${pair}.mp4`, `kind_glorp_${pair}`, trial4Version),
+    yesNoQuestion(`eco_glorp_${pair}.mp4`, `eco_glorp_${pair}`, trial4Version),
+  ]));
 
   const block2 = shuffledBlock(2, [
     twoChoiceQuestion(`ind_sarca_${sarcaCondition}_v${sarcaVersion}.m4v`, "sarca", sarcaLeft, sarcaRight),
@@ -406,6 +467,21 @@ childStartButton.addEventListener("click", async () => {
     areaQuestion,
   ]);
 
+const nciItemIds = [
+  "NCI_Q1", "NCI_Q2", "NCI_Q3", "NCI_Q4", "NCI_Q5", "NCI_Q6",
+  "NCI_C1", "NCI_C2", "NCI_C3", "NCI_C4",
+];
+
+const nciBlock = {
+  randomize_order: true,
+  timeline: nciItemIds.map((itemId) => ({
+    type: NciHotspots,
+    data: {
+      study_section: "nature_connection_index",
+      trial_id: itemId,
+    },
+  })),
+};
   jsPsych.run([
     // Fixed start
     videoTrial("hello2.mp4", "hello_intro"),
@@ -431,5 +507,7 @@ childStartButton.addEventListener("click", async () => {
     // Ending
     videoTrial("thanksforplaying_audio.mp4", "study_end"),
     { type: ResearcherReview, data: { trial_id: "researcher_review" } },
+    videoTrial("NCI_intro.mp4", "nci_intro"),
+    nciBlock,
   ]);
 });

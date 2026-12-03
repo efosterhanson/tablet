@@ -1,11 +1,24 @@
 // Files needed by every possible study condition, including optional retry trials.
-self.STUDY_CACHE_NAME = "jspsych-offline-v6";
+self.STUDY_CACHE_NAME = "jspsych-offline-v7";
+
 self.STUDY_VIDEO_FILES = [
   "Ready.png", "YES.png", "NO.png", "age.m4v", "hello2.mp4",
   "play_for_real.mp4", "mem_intro.mp4", "thanksforplaying_audio.mp4",
   "warmup_trial_correct_audio.mp3",
-  "kind_sarca_B.mp4", "eco_sarca_B.mp4", "kind_sarca_grass.mp4", "eco_sarca_grass.mp4",
-  "kind_glorp_kangaroo.mp4", "eco_glorp_kangaroo.mp4", "kind_glorp_tree.mp4", "eco_glorp_tree.mp4",
+
+  // Background Knowledge
+  "kind_sarca_B.mp4", "eco_sarca_B.mp4",
+  "kind_sarca_grass.mp4", "eco_sarca_grass.mp4",
+  ...["kangaroo", "tree", "frog", "dandelion", "whale", "bluejay"].flatMap((pair) => [
+    `kind_glorp_${pair}.mp4`,
+    `eco_glorp_${pair}.mp4`,
+  ]),
+
+  // Nature Connection Index
+  "NCI_intro.mp4",
+  ...[1, 2, 3, 4, 5, 6].map((number) => `NCI_Q${number}.png`),
+  ...[1, 2, 3, 4].map((number) => `NCI_C${number}.png`),
+
   ...[1, 2].flatMap((v) => [
     `warmup_v${v}.mp4`, `warmup_redo_v${v}.mp4`,
     `ind_sarca_B_v${v}.m4v`,
