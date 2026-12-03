@@ -61,14 +61,104 @@ async function checkStorage() {
   }
 }
 
+
+function convertToCSV(rows) {
+  const headers = [
+    ...new Set(rows.flatMap(row => Object.keys(row)))
+  ];
+
+  function escapeValue(value) {
+    if (value === null || value === undefined) {
+      return "";
+    }
+
+    if (typeof value === "object") {
+      value = JSON.stringify(value);
+    }
+
+    return '"' + String(value).replace(/"/g, '""') + '"';
+  }
+
+  return [
+    headers.map(escapeValue).join(","),
+    ...rows.map(row =>
+      headers.map(header => escapeValue(row[header])).join(",")
+    )
+  ].join("\r\n");
+}
+
+async function exportFixedCSV() {
+  const sessions = await offline.getAllSessions();
+
+  const db = await new Promise((resolve, reject) => {
+    const request = indexedDB.open("project-sprouts-tablet-study-1");
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+
+  let trials;
+
+  try {
+    trials = await new Promise((resolve, reject) => {
+      const transaction = db.transaction("trials", "readonly");
+      const request = transaction.objectStore("trials").getAll();
+
+      request.onsuccess = () => resolve(request.result);
+      request.onerror = () => reject(request.error);
+    });
+  } finally {
+    db.close();
+  }
+
+  const rows = sessions.flatMap(session =>
+    trials
+      .filter(trial => trial.sessionId === session.id)
+      .sort((a, b) => a.trialIndex - b.trialIndex)
+      .map(trial => ({
+        sessionId: trial.sessionId,
+        trialIndex: trial.trialIndex,
+        timestamp: trial.timestamp,
+        ...trial.data
+      }))
+  );
+
+  if (rows.length === 0) {
+    throw new Error("No trial data found.");
+  }
+
+  const csv = convertToCSV(rows);
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = `study_data_${Date.now()}.csv`;
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 window.exportData = async function (format) {
   try {
-    await offline.exportAll(format);
+    if (format === "csv") {
+      await exportFixedCSV();
+    } else {
+      await offline.exportAll(format);
+    }
+
     alert("Data exported successfully!");
   } catch (error) {
     alert("Error exporting data: " + error.message);
   }
 };
+
 
 window.deleteSession = async function (sessionId) {
   if (confirm("Are you sure you want to delete this session?")) {
