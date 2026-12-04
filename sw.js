@@ -1,4 +1,4 @@
-// Service worker v9. Keep this file changing with each offline cache release so
+// Service worker v10. Keep this file changing with each offline cache release so
 // installed copies reliably discover the new worker.
 importScripts("./offline-assets.js");
 

@@ -1,18 +1,21 @@
 // Files needed by every possible study condition, including optional retry trials.
-self.STUDY_CACHE_NAME = "jspsych-offline-v9";
+self.STUDY_CACHE_NAME = "jspsych-offline-v10";
 
 self.STUDY_VIDEO_FILES = [
   "Ready.png", "YES.png", "NO.png", "age.m4v", "hello2.mp4",
-  "play_for_real.mp4", "mem_intro.mp4", "thanksforplaying_audio.mp4",
+  "play_for_real.mp4", "mem_intro.mp4", "thanksforplaying_audio.mp4", "warmup_end.mp4",
   "warmup_trial_correct_audio.mp3",
 
   // Background Knowledge
+  "kind_sarca_A.mp4", "eco_sarca_A.mp4",
   "kind_sarca_B.mp4", "eco_sarca_B.mp4",
   "kind_sarca_grass.mp4", "eco_sarca_grass.mp4",
-  ...["kangaroo", "tree", "frog", "dandelion", "whale", "bluejay"].flatMap((pair) => [
+  ...["kangaroo", "tree"].flatMap((pair) => [
     `kind_glorp_${pair}.mp4`,
     `eco_glorp_${pair}.mp4`,
   ]),
+  "kind_tree_ant.m4v", "kind_tree_human.m4v",
+  "eco_tree_ant.m4v", "eco_tree_human.m4v",
 
   // Nature Connection Index
   "NCI_intro.mp4",
@@ -21,8 +24,10 @@ self.STUDY_VIDEO_FILES = [
 
   ...[1, 2].flatMap((v) => [
     `warmup_v${v}.mp4`, `warmup_redo_v${v}.mp4`,
+    `ind_sarca_A_v${v}.m4v`,
     `ind_sarca_B_v${v}.m4v`,
-    `glorp_v${v}.mp4`, `closenesstonature_affect_v${v}.m4v`,
+    `glorp_v${v}.mp4`, `blap_v${v}.m4v`,
+    `closenesstonature_affect_v${v}.m4v`,
     `practice_warmup_v${v}.mp4`,
     `practice_birds_fly_v${v}.m4v`,
     `practice_birds_fly_feedback_v${v}.mp4`,
@@ -30,8 +35,6 @@ self.STUDY_VIDEO_FILES = [
     `practice_animals_lay_eggs_feedback_v${v}.mp4`,
     `practice_bird_car_v${v}.m4v`,
     `practice_bird_car_feedback_v${v}.mp4`,
-    ...["thoughts", "feelings", "grateful", "listen", "talk", "move", "friends"]
-      .map((name) => `trees_${name}_v${v}.mp4`),
     ...["tree_protect", "tree_important", "bug_protect", "bug_important"]
       .map((name) => `mor_${name}_v${v}.m4v`),
     `exp_time_v${v}.m4v`, `exp_books_shows_v${v}.m4v`, `area_v${v}.mp4`,

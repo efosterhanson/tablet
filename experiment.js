@@ -344,29 +344,28 @@ childStartButton.addEventListener("click", async () => {
     },
   };
 
-  // Only the bee (B) version has the four sarca knowledge videos.
-  const sarcaCondition = "B";
-  const sarcaVersion = Math.random() < 0.5 ? 1 : 2;
-  const glorpVersion = Math.random() < 0.5 ? 1 : 2;
+  const sarcaCondition = Math.random() < 0.5 ? "A" : "B";
+  // One counterbalancing assignment applies to every question in Trial 1.
+  const trial1Version = Math.random() < 0.5 ? 1 : 2;
   const closenessVersion = Math.random() < 0.5 ? 1 : 2;
   const trial3Version = Math.random() < 0.5 ? 1 : 2;
-  const trial4Version = Math.random() < 0.5 ? 1 : 2;
-  const areaVersion = Math.random() < 0.5 ? 1 : 2;
   jsPsych.data.addProperties({
     sarca_condition: sarcaCondition,
-    sarca_video_version: sarcaVersion,
-    glorp_video_version: glorpVersion,
+    trial1_video_version: trial1Version,
+    sarca_video_version: trial1Version,
+    glorp_video_version: trial1Version,
     closeness_video_version: closenessVersion,
     trial3_video_version: trial3Version,
-    trial4_video_version: trial4Version,
-    area_video_version: areaVersion,
+    area_video_version: trial3Version,
   });
 
-  const sarcaChoices = ["bee", "grass"];
-  const sarcaLeft = sarcaVersion === 1 ? sarcaChoices[0] : sarcaChoices[1];
-  const sarcaRight = sarcaVersion === 1 ? sarcaChoices[1] : sarcaChoices[0];
-  const glorpLeft = glorpVersion === 1 ? "oak_tree" : "kangaroo";
-  const glorpRight = glorpVersion === 1 ? "kangaroo" : "oak_tree";
+  const sarcaAnimal = sarcaCondition === "A" ? "ant" : "bee";
+  const sarcaLeft = trial1Version === 1 ? sarcaAnimal : "grass";
+  const sarcaRight = trial1Version === 1 ? "grass" : sarcaAnimal;
+  const glorpLeft = trial1Version === 1 ? "oak_tree" : "kangaroo";
+  const glorpRight = trial1Version === 1 ? "kangaroo" : "oak_tree";
+  const blapLeft = trial1Version === 1 ? "ant" : "human";
+  const blapRight = trial1Version === 1 ? "human" : "ant";
   const closenessChoices = closenessVersion === 1
     ? ["really_far", "sort_of_close", "really_close"]
     : ["really_close", "sort_of_close", "really_far"];
@@ -403,13 +402,13 @@ childStartButton.addEventListener("click", async () => {
   ];
 
 
-  const areaChoices = areaVersion === 1
-    ? ["rural", "suburb", "city"]
-    : ["city", "suburb", "rural"];
+  const areaChoices = trial3Version === 1
+    ? ["city", "suburb", "rural"]
+    : ["rural", "suburb", "city"];
 
   const areaQuestion = {
     type: jsPsychVideoHotspots,
-    stimulus: `${VIDEO_FOLDER}area_v${areaVersion}.mp4`,
+    stimulus: `${VIDEO_FOLDER}area_v${trial3Version}.mp4`,
     hotspots: AREA_CHOICE_AREAS.map((area, index) => ({
       id: areaChoices[index],
       ...area
@@ -418,7 +417,7 @@ childStartButton.addEventListener("click", async () => {
     video_preload: false,
     data: {
       trial_id: "residential_area",
-      area_video_version: areaVersion,
+      area_video_version: trial3Version,
     },
     on_load: sizeHotspotVideo,
     on_finish: (data) => {
@@ -433,38 +432,21 @@ childStartButton.addEventListener("click", async () => {
     randomize_order: true,
   });
 
-  // Block 1: sarca triad then glorp triad, each triad's 4 questions shuffled.
   const block1Sarca = shuffledBlock(1, [
-    yesNoQuestion("kind_sarca_B.mp4", "kind_sarca_bee", trial4Version),
-    yesNoQuestion("eco_sarca_B.mp4", "eco_sarca_bee", trial4Version),
-    yesNoQuestion("kind_sarca_grass.mp4", "kind_sarca_grass", trial4Version),
-    yesNoQuestion("eco_sarca_grass.mp4", "eco_sarca_grass", trial4Version),
+    yesNoQuestion(`eco_sarca_${sarcaCondition}.mp4`, `eco_sarca_${sarcaAnimal}`, 1),
+    yesNoQuestion("eco_sarca_grass.mp4", "eco_sarca_grass", 1),
+    yesNoQuestion(`kind_sarca_${sarcaCondition}.mp4`, `kind_sarca_${sarcaAnimal}`, 1),
+    yesNoQuestion("kind_sarca_grass.mp4", "kind_sarca_grass", 1),
   ]);
-  const glorpPairs = ["kangaroo", "tree", "frog", "dandelion", "whale", "bluejay"];
-
-  const block1Glorp = shuffledBlock(1, glorpPairs.flatMap((pair) => [
-    yesNoQuestion(`kind_glorp_${pair}.mp4`, `kind_glorp_${pair}`, trial4Version),
-    yesNoQuestion(`eco_glorp_${pair}.mp4`, `eco_glorp_${pair}`, trial4Version),
-  ]));
-
   const block2 = shuffledBlock(2, [
-    twoChoiceQuestion(`ind_sarca_${sarcaCondition}_v${sarcaVersion}.m4v`, "sarca", sarcaLeft, sarcaRight),
-    twoChoiceQuestion(`glorp_v${glorpVersion}.mp4`, "glorp", glorpLeft, glorpRight),
-    closenessQuestion,
-    scaleQuestion(`trees_thoughts_v${trial3Version}.mp4`, "trees_thoughts"),
-    scaleQuestion(`trees_feelings_v${trial3Version}.mp4`, "trees_feelings"),
-    scaleQuestion(`trees_grateful_v${trial3Version}.mp4`, "trees_grateful"),
-    scaleQuestion(`trees_listen_v${trial3Version}.mp4`, "trees_listen"),
-    scaleQuestion(`trees_talk_v${trial3Version}.mp4`, "trees_talk"),
-    scaleQuestion(`trees_move_v${trial3Version}.mp4`, "trees_move"),
-    scaleQuestion(`trees_friends_v${trial3Version}.mp4`, "trees_friends"),
-    scaleQuestion(`mor_tree_protect_v${trial3Version}.m4v`, "tree_protect"),
-    scaleQuestion(`mor_tree_important_v${trial3Version}.m4v`, "tree_important"),
-    scaleQuestion(`mor_bug_protect_v${trial3Version}.m4v`, "bug_protect"),
-    scaleQuestion(`mor_bug_important_v${trial3Version}.m4v`, "bug_important"),
-    scaleQuestion(`exp_time_v${trial3Version}.m4v`, "time"),
-    scaleQuestion(`exp_books_shows_v${trial3Version}.m4v`, "books"),
-    areaQuestion,
+    yesNoQuestion("eco_glorp_tree.mp4", "eco_glorp_tree", 1),
+    yesNoQuestion("eco_glorp_kangaroo.mp4", "eco_glorp_kangaroo", 1),
+    yesNoQuestion("eco_tree_ant.m4v", "eco_tree_ant", 1),
+    yesNoQuestion("eco_tree_human.m4v", "eco_tree_human", 1),
+    yesNoQuestion("kind_glorp_kangaroo.mp4", "kind_glorp_kangaroo", 1),
+    yesNoQuestion("kind_glorp_tree.mp4", "kind_glorp_tree", 1),
+    yesNoQuestion("kind_tree_ant.m4v", "kind_tree_ant", 1),
+    yesNoQuestion("kind_tree_human.m4v", "kind_tree_human", 1),
   ]);
 
 const nciItemIds = [
@@ -487,13 +469,13 @@ const nciBlock = {
     videoTrial("hello2.mp4", "hello_intro"),
     firstWarmup,
     retryIfNeeded,
+    videoTrial("warmup_end.mp4", "warmup_end"),
     videoTrial("play_for_real.mp4", "play_for_real"),
     ageQuestion,
-    // Block 1: triad knowledge questions (yes/no)
-    videoTrial("mem_intro.mp4", "mem_intro"),
-    block1Sarca,
-    block1Glorp,
-    // Practice teaches the 3-choice scale before block 2
+    twoChoiceQuestion(`ind_sarca_${sarcaCondition}_v${trial1Version}.m4v`, "sarca", sarcaLeft, sarcaRight),
+    twoChoiceQuestion(`glorp_v${trial1Version}.mp4`, "glorp", glorpLeft, glorpRight),
+    twoChoiceQuestion(`blap_v${trial1Version}.m4v`, "blap", blapLeft, blapRight),
+    closenessQuestion,
     videoTrial(`practice_warmup_v${trial3Version}.mp4`, "practice_warmup_intro"),
     scaleQuestion(`practice_birds_fly_v${trial3Version}.m4v`, "practice_birds_fly"),
     videoTrial(`practice_birds_fly_feedback_v${trial3Version}.mp4`, "practice_birds_fly_feedback"),
@@ -502,12 +484,19 @@ const nciBlock = {
     scaleQuestion(`practice_bird_car_v${trial3Version}.m4v`, "practice_bird_car"),
     videoTrial(`practice_bird_car_feedback_v${trial3Version}.mp4`, "practice_bird_car_feedback"),
     videoTrial("play_for_real.mp4", "attitude_intro"),
-    // Block 2: everything else
+    scaleQuestion(`mor_tree_protect_v${trial3Version}.m4v`, "tree_protect"),
+    scaleQuestion(`mor_tree_important_v${trial3Version}.m4v`, "tree_important"),
+    scaleQuestion(`mor_bug_protect_v${trial3Version}.m4v`, "bug_protect"),
+    scaleQuestion(`mor_bug_important_v${trial3Version}.m4v`, "bug_important"),
+    scaleQuestion(`exp_time_v${trial3Version}.m4v`, "time"),
+    scaleQuestion(`exp_books_shows_v${trial3Version}.m4v`, "books"),
+    areaQuestion,
+    videoTrial("mem_intro.mp4", "mem_intro"),
+    block1Sarca,
     block2,
-    // Ending
-    videoTrial("thanksforplaying_audio.mp4", "study_end"),
-    { type: ResearcherReview, data: { trial_id: "researcher_review" } },
     videoTrial("NCI_intro.mp4", "nci_intro"),
     nciBlock,
+    videoTrial("thanksforplaying_audio.mp4", "study_end"),
+    { type: ResearcherReview, data: { trial_id: "researcher_review" } },
   ]);
 });
