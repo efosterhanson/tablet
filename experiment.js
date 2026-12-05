@@ -401,10 +401,10 @@ childStartButton.addEventListener("click", async () => {
     { x: 920, y: 260, width: 315, height: 200 },
   ];
 
-
+  // Match the pictures left to right in the two area videos.
   const areaChoices = trial3Version === 1
-    ? ["city", "suburb", "rural"]
-    : ["rural", "suburb", "city"];
+    ? ["rural", "suburb", "city"]
+    : ["city", "suburb", "rural"];
 
   const areaQuestion = {
     type: jsPsychVideoHotspots,
@@ -426,10 +426,12 @@ childStartButton.addEventListener("click", async () => {
   };
 
 
-  // Shuffled per child; trial_index in the data shows the order each child got.
+  // Shuffle the question list directly. jsPsych's randomize_order shuffles timeline variables.
   const shuffledBlock = (block, trials) => ({
-    timeline: trials.map((trial) => ({ ...trial, data: { ...trial.data, block } })),
-    randomize_order: true,
+    timeline: jsPsych.randomization.shuffle(trials).map((trial) => ({
+      ...trial,
+      data: { ...trial.data, block },
+    })),
   });
 
   const block1Sarca = shuffledBlock(1, [
@@ -449,21 +451,19 @@ childStartButton.addEventListener("click", async () => {
     yesNoQuestion("kind_tree_human.mp4", "kind_tree_human", 1),
   ]);
 
-const nciItemIds = [
-  "NCI_Q1", "NCI_Q2", "NCI_Q3", "NCI_Q4", "NCI_Q5", "NCI_Q6",
-  "NCI_C1", "NCI_C2", "NCI_C3", "NCI_C4",
-];
-
-const nciBlock = {
-  randomize_order: true,
-  timeline: nciItemIds.map((itemId) => ({
-    type: NciHotspots,
-    data: {
-      study_section: "nature_connection_index",
-      trial_id: itemId,
-    },
-  })),
-};
+  const nciItemIds = [
+    "NCI_Q1", "NCI_Q2", "NCI_Q3", "NCI_Q4", "NCI_Q5", "NCI_Q6",
+    "NCI_C1", "NCI_C2", "NCI_C3", "NCI_C4",
+  ];
+  const nciBlock = {
+    timeline: jsPsych.randomization.shuffle(nciItemIds).map((itemId) => ({
+      type: NciHotspots,
+      data: {
+        study_section: "nature_connection_index",
+        trial_id: itemId,
+      },
+    })),
+  };
   jsPsych.run([
     // Fixed start
     videoTrial("hello2.mp4", "hello_intro"),
