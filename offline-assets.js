@@ -1,5 +1,5 @@
 // Files needed by every possible study condition, including optional retry trials.
-self.STUDY_CACHE_NAME = "jspsych-offline-v10";
+self.STUDY_CACHE_NAME = "jspsych-offline-v11";
 
 self.STUDY_VIDEO_FILES = [
   "Ready.png", "YES.png", "NO.png", "age.m4v", "hello2.mp4",
@@ -12,10 +12,10 @@ self.STUDY_VIDEO_FILES = [
   "kind_sarca_grass.mp4", "eco_sarca_grass.mp4",
   ...["kangaroo", "tree"].flatMap((pair) => [
     `kind_glorp_${pair}.mp4`,
-    `eco_glorp_${pair}.mp4`,
   ]),
-  "kind_tree_ant.m4v", "kind_tree_human.m4v",
-  "eco_tree_ant.m4v", "eco_tree_human.m4v",
+  "eco_squirrel_tree.mp4", "eco_squirrel_kangroo.mp4",
+  "kind_tree_ant.mp4", "kind_tree_human.mp4",
+  "eco_tree_ant.mp4", "eco_tree_human.mp4",
 
   // Nature Connection Index
   "NCI_intro.mp4",

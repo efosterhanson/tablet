@@ -439,14 +439,14 @@ childStartButton.addEventListener("click", async () => {
     yesNoQuestion("kind_sarca_grass.mp4", "kind_sarca_grass", 1),
   ]);
   const block2 = shuffledBlock(2, [
-    yesNoQuestion("eco_glorp_tree.mp4", "eco_glorp_tree", 1),
-    yesNoQuestion("eco_glorp_kangaroo.mp4", "eco_glorp_kangaroo", 1),
-    yesNoQuestion("eco_tree_ant.m4v", "eco_tree_ant", 1),
-    yesNoQuestion("eco_tree_human.m4v", "eco_tree_human", 1),
+    yesNoQuestion("eco_squirrel_tree.mp4", "eco_glorp_tree", 1),
+    yesNoQuestion("eco_squirrel_kangroo.mp4", "eco_glorp_kangaroo", 1),
+    yesNoQuestion("eco_tree_ant.mp4", "eco_tree_ant", 1),
+    yesNoQuestion("eco_tree_human.mp4", "eco_tree_human", 1),
     yesNoQuestion("kind_glorp_kangaroo.mp4", "kind_glorp_kangaroo", 1),
     yesNoQuestion("kind_glorp_tree.mp4", "kind_glorp_tree", 1),
-    yesNoQuestion("kind_tree_ant.m4v", "kind_tree_ant", 1),
-    yesNoQuestion("kind_tree_human.m4v", "kind_tree_human", 1),
+    yesNoQuestion("kind_tree_ant.mp4", "kind_tree_ant", 1),
+    yesNoQuestion("kind_tree_human.mp4", "kind_tree_human", 1),
   ]);
 
 const nciItemIds = [
